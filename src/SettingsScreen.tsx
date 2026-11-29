@@ -34,7 +34,16 @@ export interface AppSettings {
   sequential: boolean;
   downloadDir: string;
   autoExport: boolean;
+  /** 삭제 확인창에서 기본(맨 위)으로 보여줄 동작 */
+  removeDefault: RemoveDefault;
 }
+
+export type RemoveDefault = 'listOnly' | 'withFiles';
+
+const REMOVE_LABEL: Record<RemoveDefault, string> = {
+  listOnly: '목록에서만 지우기',
+  withFiles: '파일도 휴지통으로',
+};
 
 interface Props {
   settings: AppSettings;
@@ -63,6 +72,8 @@ export default function SettingsScreen(props: Props) {
   const insets = useSafeAreaInsets();
   const [prompt, setPrompt] = useState<Prompt | null>(null);
   const [encOpen, setEncOpen] = useState(false);
+  const [removeOpen, setRemoveOpen] = useState(false);
+  const removeDefault: RemoveDefault = st.removeDefault ?? 'listOnly';
 
   const limitLabel = (kb: number) => (kb > 0 ? `${kb} KB/s` : '무제한');
 
@@ -317,8 +328,18 @@ export default function SettingsScreen(props: Props) {
           />
         </Section>
 
+        <Section title="삭제" p={p}>
+          <Row
+            p={p}
+            label="삭제 기본 동작"
+            value={REMOVE_LABEL[removeDefault]}
+            sub="삭제 확인창에서 맨 위에 '기본'으로 표시할 동작입니다. 실수로 파일을 지우지 않도록 '목록에서만 지우기'를 권장합니다"
+            onPress={() => setRemoveOpen(true)}
+          />
+        </Section>
+
         <Text style={s.footer}>
-          RaonTorrent 1.2.1 · libtorrent {props.libtorrent} · Android API {props.sdk}
+          RaonTorrent 1.2.4 · libtorrent {props.libtorrent} · Android API {props.sdk}
         </Text>
       </ScrollView>
 
@@ -352,6 +373,32 @@ export default function SettingsScreen(props: Props) {
             ))}
             <Text style={s.rowSub}>
               '강제'는 암호화를 지원하지 않는 피어와 연결하지 않아 피어 수가 줄 수 있습니다.
+            </Text>
+          </View>
+        </Pressable>
+      </Modal>
+
+      <Modal transparent visible={removeOpen} animationType="fade" onRequestClose={() => setRemoveOpen(false)}>
+        <Pressable style={s.backdrop} onPress={() => setRemoveOpen(false)}>
+          <View style={s.dialog}>
+            <Text style={s.dialogTitle}>삭제 기본 동작</Text>
+            {(['listOnly', 'withFiles'] as const).map(k => (
+              <Pressable
+                key={k}
+                style={s.option}
+                onPress={() => {
+                  setRemoveOpen(false);
+                  onChange({removeDefault: k});
+                }}>
+                <Text style={s.optionText}>
+                  {REMOVE_LABEL[k]}
+                  {k === 'listOnly' ? ' (권장)' : ''}
+                </Text>
+                {removeDefault === k && <Text style={s.check}>✓</Text>}
+              </Pressable>
+            ))}
+            <Text style={s.rowSub}>
+              어느 쪽을 고르든 삭제할 때마다 확인창이 뜨고, 다른 동작도 고를 수 있습니다.
             </Text>
           </View>
         </Pressable>

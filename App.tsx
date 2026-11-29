@@ -31,7 +31,10 @@ import {
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
 import Torrent from './specs/NativeTorrent';
-import SettingsScreen, { AppSettings } from './src/SettingsScreen';
+import SettingsScreen, {
+  AppSettings,
+  RemoveDefault,
+} from './src/SettingsScreen';
 import TrashScreen from './src/TrashScreen';
 import {
   DARK,
@@ -433,6 +436,7 @@ function Main({
             t={item}
             measured={measured[item.hash] ?? 0}
             onChanged={refresh}
+            removeDefault={settings?.removeDefault ?? 'listOnly'}
           />
         )}
       />
@@ -448,10 +452,12 @@ function TorrentCard({
   t,
   measured,
   onChanged,
+  removeDefault,
 }: {
   t: TorrentItem;
   measured: number;
   onChanged: () => void;
+  removeDefault: RemoveDefault;
 }) {
   const p = usePalette();
   const s = styles(p);
@@ -608,30 +614,47 @@ function TorrentCard({
             <Text style={s.meta} numberOfLines={3}>
               {t.name}
             </Text>
-            <Pressable
-              style={({ pressed }) => [s.dlgBtn, pressed && s.pressed]}
-              onPress={() => removeNow(false)}
-            >
-              <Text style={s.dlgBtnText}>목록에서만 지우기</Text>
-              <Text style={s.dlgBtnSub}>파일은 그대로 남습니다</Text>
-            </Pressable>
-            <Pressable
-              style={({ pressed }) => [
-                s.dlgBtn,
-                s.dlgDanger,
-                pressed && s.pressed,
-              ]}
-              onPress={() => removeNow(true)}
-            >
-              <Text style={[s.dlgBtnText, { color: p.danger }]}>
-                {noTrash ? '파일 영구 삭제' : '파일도 휴지통으로'}
-              </Text>
-              <Text style={s.dlgBtnSub}>
-                {noTrash
-                  ? '되돌릴 수 없습니다'
-                  : '30일 안에 휴지통에서 되살릴 수 있습니다'}
-              </Text>
-            </Pressable>
+            {(removeDefault === 'withFiles'
+              ? [true, false]
+              : [false, true]
+            ).map(withFiles => {
+              const isDefault = withFiles === (removeDefault === 'withFiles');
+              return (
+                <Pressable
+                  key={String(withFiles)}
+                  style={({ pressed }) => [
+                    s.dlgBtn,
+                    withFiles && s.dlgDanger,
+                    isDefault && s.dlgDefault,
+                    pressed && s.pressed,
+                  ]}
+                  onPress={() => removeNow(withFiles)}
+                >
+                  <View style={s.dlgBtnHead}>
+                    <Text
+                      style={[
+                        s.dlgBtnText,
+                        withFiles && { color: p.danger },
+                      ]}
+                    >
+                      {withFiles
+                        ? noTrash
+                          ? '파일 영구 삭제'
+                          : '파일도 휴지통으로'
+                        : '목록에서만 지우기'}
+                    </Text>
+                    {isDefault && <Text style={s.dlgTag}>기본</Text>}
+                  </View>
+                  <Text style={s.dlgBtnSub}>
+                    {withFiles
+                      ? noTrash
+                        ? '되돌릴 수 없습니다'
+                        : '30일 안에 휴지통에서 되살릴 수 있습니다'
+                      : '파일은 그대로 남습니다'}
+                  </Text>
+                </Pressable>
+              );
+            })}
             <Pressable
               style={({ pressed }) => [s.dlgCancel, pressed && s.pressed]}
               onPress={() => setAskRemove(false)}
@@ -686,6 +709,19 @@ const styles = (p: Palette) =>
       paddingHorizontal: 14,
     },
     dlgDanger: { borderColor: p.danger },
+    dlgDefault: { borderWidth: 2 },
+    dlgBtnHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+    dlgTag: {
+      fontSize: 11,
+      fontWeight: '700',
+      color: p.accent,
+      borderWidth: 1,
+      borderColor: p.accent,
+      borderRadius: 8,
+      paddingHorizontal: 6,
+      paddingVertical: 1,
+      overflow: 'hidden',
+    },
     dlgBtnText: { fontSize: 15, fontWeight: '600', color: p.text },
     dlgBtnSub: { fontSize: 12.5, color: p.sub, marginTop: 2 },
     dlgCancel: { alignItems: 'center', paddingVertical: 12, marginTop: 4 },
