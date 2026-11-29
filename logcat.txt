@@ -1,0 +1,91 @@
+--------- beginning of main
+11-29 15:24:02.102  4651  4683 I ReactNativeJS: Running "RaonTorrent"
+11-29 15:24:07.824  4651  4727 I RaonTorrentStats: dht=30 down=914756 up=49155 port=54098 listen=[] | e75a1a6b peers=30 seeds=23 known=160 rate=947477 done=2359296/794820608
+11-29 15:24:12.825  4651  4727 I RaonTorrentStats: dht=46 down=1582223 up=88725 port=54098 listen=[] | e75a1a6b peers=42 seeds=30 known=232 rate=1557738 done=11010048/794820608
+11-29 15:24:17.830  4651  4727 I RaonTorrentStats: dht=45 down=2120667 up=102836 port=54098 listen=[] | e75a1a6b peers=33 seeds=30 known=232 rate=2055037 done=22020096/794820608
+11-29 15:24:22.833  4651  4727 I RaonTorrentStats: dht=91 down=2301543 up=108633 port=54098 listen=[] | e75a1a6b peers=30 seeds=30 known=232 rate=2200989 done=33554432/794820608
+11-29 15:24:27.834  4651  4727 I RaonTorrentStats: dht=90 down=2330857 up=113419 port=54098 listen=[] | e75a1a6b peers=30 seeds=30 known=232 rate=2238209 done=44302336/794820608
+11-29 15:24:32.843  4651  4727 I RaonTorrentStats: dht=90 down=2397802 up=112834 port=54098 listen=[] | e75a1a6b peers=29 seeds=29 known=232 rate=2288186 done=58195968/794820608
+11-29 15:24:37.845  4651  4727 I RaonTorrentStats: dht=89 down=2526186 up=112387 port=54098 listen=[] | e75a1a6b peers=29 seeds=29 known=232 rate=2455543 done=70254592/794820608
+11-29 15:24:42.850  4651  4727 I RaonTorrentStats: dht=89 down=2588069 up=106556 port=54098 listen=[] | e75a1a6b peers=29 seeds=29 known=232 rate=2509032 done=82051072/794820608
+11-29 15:24:47.851  4651  4727 I RaonTorrentStats: dht=89 down=2312666 up=92446 port=54098 listen=[] | e75a1a6b peers=29 seeds=29 known=232 rate=2189389 done=91750400/794820608
+11-29 15:24:52.851  4651  4727 I RaonTorrentStats: dht=89 down=2214082 up=96982 port=54098 listen=[] | e75a1a6b peers=29 seeds=29 known=232 rate=2123514 done=102236160/794820608
+11-29 15:24:57.852  4651  4727 I RaonTorrentStats: dht=90 down=2188696 up=103564 port=54098 listen=[] | e75a1a6b peers=28 seeds=28 known=232 rate=2089806 done=111673344/794820608
+11-29 15:25:02.853  4651  4727 I RaonTorrentStats: dht=91 down=2228002 up=105211 port=54098 listen=[] | e75a1a6b peers=27 seeds=27 known=232 rate=2064798 done=122683392/794820608
+11-29 15:25:07.854  4651  4727 I RaonTorrentStats: dht=134 down=2440362 up=131761 port=54098 listen=[] | e75a1a6b peers=80 seeds=65 known=385 rate=2370158 done=132644864/794820608
+11-29 15:25:12.860  4651  4727 I RaonTorrentStats: dht=192 down=2057820 up=135400 port=54098 listen=[] | e75a1a6b peers=151 seeds=118 known=511 rate=1959675 done=136839168/794820608
+11-29 15:25:17.860  4651  4727 I RaonTorrentStats: dht=213 down=1888673 up=141712 port=54098 listen=[] | e75a1a6b peers=191 seeds=167 known=578 rate=1771568 done=140509184/794820608
+11-29 15:25:22.861  4651  4727 I RaonTorrentStats: dht=229 down=1894834 up=140670 port=54098 listen=[] | e75a1a6b peers=205 seeds=192 known=599 rate=1768624 done=144441344/794820608
+11-29 15:25:27.862  4651  4727 I RaonTorrentStats: dht=235 down=1943228 up=138709 port=54098 listen=[] | e75a1a6b peers=218 seeds=203 known=607 rate=1826813 done=150208512/794820608
+11-29 15:25:32.862  4651  4727 I RaonTorrentStats: dht=239 down=1949671 up=147144 port=54098 listen=[] | e75a1a6b peers=213 seeds=207 known=620 rate=1815756 done=158072832/794820608
+11-29 15:25:37.863  4651  4727 I RaonTorrentStats: dht=247 down=2182465 up=170483 port=54098 listen=[] | e75a1a6b peers=220 seeds=216 known=624 rate=2024125 done=165937152/794820608
+11-29 15:25:42.867  4651  4727 I RaonTorrentStats: dht=247 down=2439391 up=204060 port=54098 listen=[] | e75a1a6b peers=218 seeds=216 known=624 rate=2253568 done=181141504/794820608
+11-29 15:25:47.872  4651  4727 I RaonTorrentStats: dht=247 down=2725115 up=212466 port=54098 listen=[] | e75a1a6b peers=220 seeds=217 known=624 rate=2534993 done=193462272/794820608
+11-29 15:25:52.874  4651  4727 I RaonTorrentStats: dht=247 down=3110077 up=203370 port=54098 listen=[] | e75a1a6b peers=220 seeds=217 known=624 rate=2926413 done=204996608/794820608
+11-29 15:25:57.874  4651  4727 I RaonTorrentStats: dht=246 down=2746632 up=203881 port=54098 listen=[] | e75a1a6b peers=219 seeds=216 known=624 rate=2562571 done=220725248/794820608
+11-29 15:26:02.875  4651  4727 I RaonTorrentStats: dht=245 down=2363158 up=197198 port=54098 listen=[] | e75a1a6b peers=219 seeds=216 known=624 rate=2185464 done=232521728/794820608
+11-29 15:26:07.876  4651  4727 I RaonTorrentStats: dht=245 down=2460942 up=195546 port=54098 listen=[] | e75a1a6b peers=219 seeds=216 known=624 rate=2289194 done=241958912/794820608
+11-29 15:26:12.876  4651  4727 I RaonTorrentStats: dht=246 down=2351531 up=186266 port=54098 listen=[] | e75a1a6b peers=217 seeds=215 known=624 rate=2189296 done=250347520/794820608
+11-29 15:26:17.878  4651  4727 I RaonTorrentStats: dht=250 down=2039776 up=169892 port=54098 listen=[] | e75a1a6b peers=222 seeds=215 known=630 rate=1867504 done=260571136/794820608
+11-29 15:26:22.878  4651  4727 I RaonTorrentStats: dht=251 down=2252321 up=191438 port=54098 listen=[] | e75a1a6b peers=223 seeds=216 known=631 rate=2032268 done=272367616/794820608
+11-29 15:26:27.878  4651  4727 I RaonTorrentStats: dht=254 down=2336533 up=189210 port=54098 listen=[] | e75a1a6b peers=228 seeds=220 known=632 rate=2214724 done=284426240/794820608
+11-29 15:26:32.879  4651  4727 I RaonTorrentStats: dht=254 down=2645165 up=186746 port=54098 listen=[] | e75a1a6b peers=225 seeds=221 known=632 rate=2525949 done=294387712/794820608
+11-29 15:26:37.884  4651  4727 I RaonTorrentStats: dht=254 down=3046022 up=214023 port=54098 listen=[] | e75a1a6b peers=224 seeds=219 known=632 rate=2866292 done=307757056/794820608
+11-29 15:26:42.886  4651  4727 I RaonTorrentStats: dht=257 down=2727379 up=203032 port=54098 listen=[] | e75a1a6b peers=228 seeds=223 known=648 rate=2546893 done=317456384/794820608
+11-29 15:26:47.888  4651  4727 I RaonTorrentStats: dht=257 down=3243287 up=261143 port=54098 listen=[] | e75a1a6b peers=230 seeds=223 known=654 rate=3025235 done=336330752/794820608
+11-29 15:26:52.889  4651  4727 I RaonTorrentStats: dht=258 down=3311093 up=251886 port=54098 listen=[] | e75a1a6b peers=232 seeds=226 known=654 rate=3087742 done=351535104/794820608
+11-29 15:26:57.892  4651  4727 I RaonTorrentStats: dht=259 down=3403917 up=256339 port=54098 listen=[] | e75a1a6b peers=231 seeds=227 known=658 rate=3178968 done=366477312/794820608
+11-29 15:27:02.897  4651  4727 I RaonTorrentStats: dht=259 down=2972675 up=225893 port=54098 listen=[] | e75a1a6b peers=231 seeds=228 known=662 rate=2769789 done=380895232/794820608
+11-29 15:27:07.898  4651  4727 I RaonTorrentStats: dht=259 down=3471885 up=266864 port=54098 listen=[] | e75a1a6b peers=233 seeds=230 known=663 rate=3237253 done=397148160/794820608
+11-29 15:27:12.899  4651  4727 I RaonTorrentStats: dht=260 down=3229596 up=263953 port=54098 listen=[] | e75a1a6b peers=234 seeds=229 known=669 rate=3004493 done=412352512/794820608
+11-29 15:27:17.900  4651  4727 I RaonTorrentStats: dht=261 down=3138175 up=250597 port=54098 listen=[] | e75a1a6b peers=241 seeds=234 known=672 rate=2923762 done=424935424/794820608
+11-29 15:27:22.901  4651  4727 I RaonTorrentStats: dht=265 down=3364133 up=261555 port=54098 listen=[] | e75a1a6b peers=245 seeds=242 known=672 rate=3153657 done=441712640/794820608
+11-29 15:27:27.902  4651  4727 I RaonTorrentStats: dht=279 down=4146440 up=286408 port=54098 listen=[] | e75a1a6b peers=255 seeds=252 known=673 rate=3898715 done=459276288/794820608
+11-29 15:27:32.903  4651  4727 I RaonTorrentStats: dht=290 down=3349810 up=262272 port=54098 listen=[] | e75a1a6b peers=264 seeds=260 known=677 rate=3125490 done=473956352/794820608
+11-29 15:27:37.912  4651  4727 I RaonTorrentStats: dht=294 down=3568676 up=273309 port=54098 listen=[] | e75a1a6b peers=269 seeds=264 known=678 rate=3331630 done=490209280/794820608
+11-29 15:27:42.913  4651  4727 I RaonTorrentStats: dht=295 down=4044924 up=295207 port=54098 listen=[] | e75a1a6b peers=268 seeds=262 known=679 rate=3775076 done=506724352/794820608
+11-29 15:27:47.914  4651  4727 I RaonTorrentStats: dht=297 down=4136089 up=327056 port=54098 listen=[] | e75a1a6b peers=271 seeds=267 known=680 rate=3849617 done=526909440/794820608
+11-29 15:27:52.918  4651  4727 I RaonTorrentStats: dht=299 down=3656190 up=313031 port=54098 listen=[] | e75a1a6b peers=273 seeds=269 known=680 rate=3386127 done=544997376/794820608
+11-29 15:27:57.919  4651  4727 I RaonTorrentStats: dht=299 down=3750550 up=315212 port=54098 listen=[] | e75a1a6b peers=278 seeds=274 known=680 rate=3472024 done=562036736/794820608
+11-29 15:28:02.928  4651  4727 I RaonTorrentStats: dht=299 down=4091530 up=315045 port=54098 listen=[] | e75a1a6b peers=277 seeds=273 known=680 rate=3806345 done=580648960/794820608
+11-29 15:28:07.928  4651  4727 I RaonTorrentStats: dht=298 down=4292912 up=344252 port=54098 listen=[] | e75a1a6b peers=272 seeds=269 known=681 rate=3993037 done=602669056/794820608
+11-29 15:28:12.930  4651  4727 I RaonTorrentStats: dht=301 down=4069223 up=326104 port=54098 listen=[] | e75a1a6b peers=276 seeds=270 known=681 rate=3790633 done=621543424/794820608
+11-29 15:28:17.933  4651  4727 I RaonTorrentStats: dht=301 down=3360505 up=284625 port=54098 listen=[] | e75a1a6b peers=274 seeds=270 known=681 rate=3116207 done=634912768/794820608
+11-29 15:28:22.934  4651  4727 I RaonTorrentStats: dht=301 down=3392401 up=294671 port=54098 listen=[] | e75a1a6b peers=277 seeds=273 known=685 rate=3139712 done=653262848/794820608
+11-29 15:28:27.935  4651  4727 I RaonTorrentStats: dht=301 down=3562439 up=294520 port=54098 listen=[] | e75a1a6b peers=279 seeds=275 known=686 rate=3312019 done=668991488/794820608
+11-29 15:28:32.937  4651  4727 I RaonTorrentStats: dht=307 down=3499723 up=289464 port=54098 listen=[] | e75a1a6b peers=283 seeds=278 known=687 rate=3253352 done=683671552/794820608
+11-29 15:28:37.939  4651  4727 I RaonTorrentStats: dht=307 down=3570772 up=304486 port=54098 listen=[] | e75a1a6b peers=283 seeds=280 known=688 rate=3305214 done=700710912/794820608
+11-29 15:28:42.951  4651  4727 I RaonTorrentStats: dht=308 down=3536785 up=304769 port=54098 listen=[] | e75a1a6b peers=288 seeds=282 known=688 rate=3270383 done=718012416/794820608
+11-29 15:28:47.952  4651  4727 I RaonTorrentStats: dht=308 down=3848299 up=322359 port=54098 listen=[] | e75a1a6b peers=287 seeds=282 known=689 rate=3565500 done=737673216/794820608
+11-29 15:28:52.952  4651  4727 I RaonTorrentStats: dht=308 down=4356496 up=366419 port=54098 listen=[] | e75a1a6b peers=287 seeds=282 known=691 rate=4036210 done=762052608/794820608
+11-29 15:28:57.953  4651  4727 I RaonTorrentStats: dht=309 down=3820656 up=339029 port=54098 listen=[] | e75a1a6b peers=287 seeds=283 known=691 rate=3527123 done=779354112/794820608
+11-29 15:29:02.963  4651  4727 I RaonTorrentStats: dht=309 down=3124593 up=274449 port=54098 listen=[] | e75a1a6b peers=288 seeds=285 known=691 rate=2883370 done=793247744/794820608
+11-29 15:29:04.226  4651  4718 I RaonTorrent: moving e75a1a6b922815d64cfa9b8904208d3a85143495 to /storage/emulated/0/Android/data/com.raontorrent/files/Download/RaonTorrent
+11-29 15:29:06.040  4651  4718 I RaonTorrent: moved e75a1a6b922815d64cfa9b8904208d3a85143495 -> /storage/emulated/0/Android/data/com.raontorrent/files/Download/RaonTorrent
+11-29 15:29:07.811  4651  6667 I RaonTorrent: exported e75a1a6b922815d64cfa9b8904208d3a85143495 -> Download/RaonTorrent
+11-29 15:29:07.963  4651  4727 I RaonTorrentStats: dht=308 down=2133767 up=190145 port=54098 listen=[]
+11-29 15:29:12.964  4651  4727 I RaonTorrentStats: dht=307 down=699236 up=62468 port=54098 listen=[]
+11-29 15:29:17.964  4651  4727 I RaonTorrentStats: dht=306 down=229122 up=20470 port=54098 listen=[]
+11-29 15:29:22.965  4651  4727 I RaonTorrentStats: dht=307 down=75081 up=6710 port=54098 listen=[]
+11-29 15:29:27.965  4651  4727 I RaonTorrentStats: dht=307 down=24600 up=2200 port=54098 listen=[]
+11-29 15:29:32.966  4651  4727 I RaonTorrentStats: dht=308 down=10077 up=904 port=54098 listen=[]
+11-29 15:29:37.966  4651  4727 I RaonTorrentStats: dht=308 down=3300 up=299 port=54098 listen=[]
+11-29 15:29:42.966  4651  4727 I RaonTorrentStats: dht=309 down=1080 up=98 port=54098 listen=[]
+11-29 15:29:47.967  4651  4727 I RaonTorrentStats: dht=309 down=353 up=32 port=54098 listen=[]
+11-29 15:29:52.967  4651  4727 I RaonTorrentStats: dht=310 down=116 up=12 port=54098 listen=[]
+11-29 15:29:57.967  4651  4727 I RaonTorrentStats: dht=314 down=37 up=5 port=54098 listen=[]
+11-29 15:30:02.968  4651  4727 I RaonTorrentStats: dht=314 down=12 up=3 port=54098 listen=[]
+11-29 15:30:07.968  4651  4727 I RaonTorrentStats: dht=314 down=5 up=5 port=54098 listen=[]
+11-29 15:30:12.969  4651  4727 I RaonTorrentStats: dht=314 down=2 up=3 port=54098 listen=[]
+11-29 15:30:17.969  4651  4727 I RaonTorrentStats: dht=314 down=0 up=2 port=54098 listen=[]
+11-29 15:30:22.969  4651  4727 I RaonTorrentStats: dht=314 down=0 up=2 port=54098 listen=[]
+11-29 15:30:27.970  4651  4727 I RaonTorrentStats: dht=314 down=0 up=2 port=54098 listen=[]
+11-29 15:30:32.970  4651  4727 I RaonTorrentStats: dht=314 down=2 up=2 port=54098 listen=[]
+11-29 15:30:37.970  4651  4727 I RaonTorrentStats: dht=314 down=6 up=6 port=54098 listen=[]
+11-29 15:30:42.971  4651  4727 I RaonTorrentStats: dht=314 down=3 up=3 port=54098 listen=[]
+11-29 15:30:47.971  4651  4727 I RaonTorrentStats: dht=314 down=2 up=2 port=54098 listen=[]
+11-29 15:30:52.971  4651  4727 I RaonTorrentStats: dht=314 down=2 up=2 port=54098 listen=[]
+11-29 15:30:57.972  4651  4727 I RaonTorrentStats: dht=314 down=0 up=0 port=54098 listen=[]
+11-29 15:31:02.972  4651  4727 I RaonTorrentStats: dht=314 down=2 up=2 port=54098 listen=[]
+11-29 15:31:07.973  4651  4727 I RaonTorrentStats: dht=315 down=2 up=2 port=54098 listen=[]
+11-29 15:31:12.973  4651  4727 I RaonTorrentStats: dht=315 down=2 up=2 port=54098 listen=[]
