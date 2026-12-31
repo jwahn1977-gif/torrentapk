@@ -31,10 +31,7 @@ import {
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
 import Torrent from './specs/NativeTorrent';
-import SettingsScreen, {
-  AppSettings,
-  RemoveDefault,
-} from './src/SettingsScreen';
+import SettingsScreen, { AppSettings } from './src/SettingsScreen';
 import TrashScreen from './src/TrashScreen';
 import {
   DARK,
@@ -436,7 +433,6 @@ function Main({
             t={item}
             measured={measured[item.hash] ?? 0}
             onChanged={refresh}
-            removeDefault={settings?.removeDefault ?? 'listOnly'}
           />
         )}
       />
@@ -452,12 +448,10 @@ function TorrentCard({
   t,
   measured,
   onChanged,
-  removeDefault,
 }: {
   t: TorrentItem;
   measured: number;
   onChanged: () => void;
-  removeDefault: RemoveDefault;
 }) {
   const p = usePalette();
   const s = styles(p);
@@ -496,6 +490,12 @@ function TorrentCard({
     });
 
   const [askRemove, setAskRemove] = useState(false);
+  // '원본 파일도 삭제'는 실수 방지를 위해 창을 열 때마다 항상 해제 상태로 시작
+  const [deleteFiles, setDeleteFiles] = useState(false);
+  const openRemove = () => {
+    setDeleteFiles(false);
+    setAskRemove(true);
+  };
   // Android 10 이하에서 Download로 내보낸 파일은 시스템 휴지통이 없어 바로 지워짐
   const noTrash =
     exported && Platform.OS === 'android' && Number(Platform.Version) < 30;
@@ -597,7 +597,7 @@ function TorrentCard({
             <Text style={s.smallBtnText}>{isPaused ? '재개' : '일시정지'}</Text>
           </Pressable>
         )}
-        <Pressable style={s.smallBtn} onPress={() => setAskRemove(true)}>
+        <Pressable style={s.smallBtn} onPress={openRemove}>
           <Text style={[s.smallBtnText, { color: p.danger }]}>삭제</Text>
         </Pressable>
       </View>
@@ -614,53 +614,52 @@ function TorrentCard({
             <Text style={s.meta} numberOfLines={3}>
               {t.name}
             </Text>
-            {(removeDefault === 'withFiles'
-              ? [true, false]
-              : [false, true]
-            ).map(withFiles => {
-              const isDefault = withFiles === (removeDefault === 'withFiles');
-              return (
-                <Pressable
-                  key={String(withFiles)}
-                  style={({ pressed }) => [
-                    s.dlgBtn,
-                    withFiles && s.dlgDanger,
-                    isDefault && s.dlgDefault,
-                    pressed && s.pressed,
-                  ]}
-                  onPress={() => removeNow(withFiles)}
-                >
-                  <View style={s.dlgBtnHead}>
-                    <Text
-                      style={[
-                        s.dlgBtnText,
-                        withFiles && { color: p.danger },
-                      ]}
-                    >
-                      {withFiles
-                        ? noTrash
-                          ? '파일 영구 삭제'
-                          : '파일도 휴지통으로'
-                        : '목록에서만 지우기'}
-                    </Text>
-                    {isDefault && <Text style={s.dlgTag}>기본</Text>}
-                  </View>
-                  <Text style={s.dlgBtnSub}>
-                    {withFiles
-                      ? noTrash
-                        ? '되돌릴 수 없습니다'
-                        : '30일 안에 휴지통에서 되살릴 수 있습니다'
-                      : '파일은 그대로 남습니다'}
-                  </Text>
-                </Pressable>
-              );
-            })}
             <Pressable
-              style={({ pressed }) => [s.dlgCancel, pressed && s.pressed]}
-              onPress={() => setAskRemove(false)}
+              style={s.checkRow}
+              onPress={() => setDeleteFiles(v => !v)}
+              accessibilityRole="checkbox"
+              accessibilityState={{ checked: deleteFiles }}
+              hitSlop={6}
             >
-              <Text style={s.dlgBtnText}>취소</Text>
+              <View style={[s.checkBox, deleteFiles && s.checkBoxOn]}>
+                {deleteFiles && <Text style={s.checkMark}>✓</Text>}
+              </View>
+              <View style={s.flex1}>
+                <Text style={s.dlgBtnText}>원본 파일도 삭제</Text>
+                <Text style={s.dlgBtnSub}>
+                  {!deleteFiles
+                    ? '체크하지 않으면 목록에서만 지우고 파일은 그대로 남습니다'
+                    : noTrash
+                    ? '파일을 바로 지웁니다. 되돌릴 수 없습니다'
+                    : '파일을 휴지통으로 옮깁니다 (30일 안에 되살릴 수 있음)'}
+                </Text>
+              </View>
             </Pressable>
+            <View style={s.dlgActions}>
+              <Pressable
+                style={({ pressed }) => [s.dlgAction, pressed && s.pressed]}
+                onPress={() => setAskRemove(false)}
+              >
+                <Text style={s.dlgBtnText}>취소</Text>
+              </Pressable>
+              <Pressable
+                style={({ pressed }) => [
+                  s.dlgAction,
+                  deleteFiles ? s.dlgActionDanger : s.dlgActionPrimary,
+                  pressed && s.pressed,
+                ]}
+                onPress={() => removeNow(deleteFiles)}
+              >
+                <Text
+                  style={[
+                    s.dlgBtnText,
+                    { color: deleteFiles ? '#ffffff' : p.accentText },
+                  ]}
+                >
+                  {deleteFiles ? '파일까지 삭제' : '목록에서 삭제'}
+                </Text>
+              </Pressable>
+            </View>
           </Pressable>
         </Pressable>
       </Modal>
@@ -701,30 +700,40 @@ const styles = (p: Palette) =>
     },
     dialog: { borderRadius: 16, backgroundColor: p.card, padding: 18, gap: 10 },
     dialogTitle: { fontSize: 17, fontWeight: '700', color: p.text },
-    dlgBtn: {
-      borderRadius: 12,
-      borderWidth: 1,
-      borderColor: p.line,
-      paddingVertical: 12,
-      paddingHorizontal: 14,
-    },
-    dlgDanger: { borderColor: p.danger },
-    dlgDefault: { borderWidth: 2 },
-    dlgBtnHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-    dlgTag: {
-      fontSize: 11,
-      fontWeight: '700',
-      color: p.accent,
-      borderWidth: 1,
-      borderColor: p.accent,
-      borderRadius: 8,
-      paddingHorizontal: 6,
-      paddingVertical: 1,
-      overflow: 'hidden',
-    },
     dlgBtnText: { fontSize: 15, fontWeight: '600', color: p.text },
     dlgBtnSub: { fontSize: 12.5, color: p.sub, marginTop: 2 },
-    dlgCancel: { alignItems: 'center', paddingVertical: 12, marginTop: 4 },
+    checkRow: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      gap: 12,
+      paddingVertical: 10,
+    },
+    checkBox: {
+      width: 22,
+      height: 22,
+      marginTop: 1,
+      borderRadius: 5,
+      borderWidth: 2,
+      borderColor: p.sub,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    checkBoxOn: { backgroundColor: p.danger, borderColor: p.danger },
+    checkMark: { color: '#ffffff', fontSize: 14, fontWeight: '800', lineHeight: 16 },
+    dlgActions: {
+      flexDirection: 'row',
+      justifyContent: 'flex-end',
+      gap: 10,
+      marginTop: 6,
+    },
+    dlgAction: {
+      paddingHorizontal: 18,
+      paddingVertical: 11,
+      borderRadius: 10,
+      backgroundColor: p.track,
+    },
+    dlgActionPrimary: { backgroundColor: p.accent },
+    dlgActionDanger: { backgroundColor: p.danger },
     banner: {
       marginHorizontal: 16,
       marginBottom: 10,
