@@ -29,8 +29,8 @@ adb shell ls -la /storage/emulated/0/Android/data/com.raontorrent/files/Download
 
 # 2) 폴더 없이 파일만 저장: 호스트가 시딩하는 작은 토렌트로 확인
 mkdir -p /tmp/flat/data /tmp/flat/out
-pip install -q libtorrent || pip install -q --break-system-packages libtorrent
-python3 "$GITHUB_WORKSPACE/.github/scripts/flat-seed.py" /tmp/flat/data /tmp/flat/out > "$OUT/seed.txt" 2>&1 &
+sudo apt-get update -qq; sudo apt-get install -y -qq python3-libtorrent
+/usr/bin/python3 "$GITHUB_WORKSPACE/.github/scripts/flat-seed.py" /tmp/flat/data /tmp/flat/out > "$OUT/seed.txt" 2>&1 &
 SEED=$!
 for i in $(seq 1 20); do [ -f /tmp/flat/out/ready ] && break; sleep 1; done
 add() { adb shell am start -W -a android.intent.action.VIEW -d "'$(cat /tmp/flat/out/$1.magnet)'" com.raontorrent; sleep "$2"; }
