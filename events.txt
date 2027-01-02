@@ -1,0 +1,8 @@
+01-02 10:12:41.615   525   796 W InputManager-JNI: Input channel object 'aed082 Splash Screen com.raontorrent (client)' was disposed without first being removed with the input manager!
+01-02 10:14:47.224  4781  4867 I RaonTorrent: moving e75a1a6b922815d64cfa9b8904208d3a85143495 to /storage/emulated/0/Android/data/com.raontorrent/files/Download/RaonTorrent
+01-02 10:14:48.595  4781  4867 I RaonTorrent: moved e75a1a6b922815d64cfa9b8904208d3a85143495 -> /storage/emulated/0/Android/data/com.raontorrent/files/Download/RaonTorrent
+01-02 10:21:33.036  4781  4867 I RaonTorrent: moving 06c53d4997f2b354d2fcc079c475c3f8232d67df to /storage/emulated/0/Android/data/com.raontorrent/files/Download/RaonTorrent
+01-02 10:21:33.043  4781  4867 I RaonTorrent: moved 06c53d4997f2b354d2fcc079c475c3f8232d67df -> /storage/emulated/0/Android/data/com.raontorrent/files/Download/RaonTorrent
+01-02 10:21:57.777  1565  1617 D MediaGrants: Removed 0 media_grants for 0 user for com.raontorrent. Reason: Mode changed: android:read_external_storage
+01-02 10:22:47.453  4781  4867 I RaonTorrent: moving 2dd68393023305804a5940ef71ce627ab88183f2 to /storage/emulated/0/Download/RaonTorrent
+01-02 10:22:47.675  4781  4867 I RaonTorrent: moved 2dd68393023305804a5940ef71ce627ab88183f2 -> /storage/emulated/0/Download/RaonTorrent

@@ -1,0 +1,11 @@
+-rwxrwx--- 1 u0_a191 media_rw   4194304 2027-01-02 10:21 ./RaonTorrent/SeriesKeep/e01.mkv
+-rwxrwx--- 1 u0_a191 media_rw   4194304 2027-01-02 10:21 ./RaonTorrent/SeriesKeep/e02.mkv
+-rw-rw---- 1 u0_a191 media_rw   4194304 2027-01-02 10:22 ./RaonTorrent/SeriesPerm/p01.mkv
+-rw-rw---- 1 u0_a191 media_rw   4194304 2027-01-02 10:22 ./RaonTorrent/SeriesPerm/p02.mkv
+-rwxrwx--- 1 u0_a191 media_rw 794820608 2027-01-02 10:14 ./RaonTorrent/debian-13.8.0-amd64-netinst.iso
+-rwxrwx--- 1 u0_a191 media_rw      3000 2027-01-02 10:20 ./RaonTorrent/en.srt
+-rwxrwx--- 1 u0_a191 media_rw   6291456 2027-01-02 10:21 ./RaonTorrent/movie (1).mkv
+-rwxrwx--- 1 u0_a191 media_rw   8388608 2027-01-02 10:20 ./RaonTorrent/movie.mkv
+-rwxrwx--- 1 u0_a191 media_rw      2000 2027-01-02 10:20 ./RaonTorrent/movie.srt
+-rwxrwx--- 1 u0_a191 media_rw   8388608 2027-01-02 10:22 ./RaonTorrent/perm.mkv
+-rwxrwx--- 1 u0_a191 media_rw      2000 2027-01-02 10:22 ./RaonTorrent/perm.srt

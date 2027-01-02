@@ -1,0 +1,10 @@
+2aeb0467f7a83e9c4ff994d7e2970707  ./FlatSameName/movie.mkv
+9f9998275634d517a4ddb3d0edf6ac3c  ./FlatMovie/movie.mkv
+50a9ebf86239adb37c8e5a2d1aeb9249  ./FlatMovie/Subs/en.srt
+773040299f002a0ea49dfb97c29a0f30  ./FlatMovie/movie.srt
+a0f5b0431671e818964d23e220cb9841  ./SeriesKeep/e01.mkv
+05630d192ea571a762ca17e73f6f733f  ./SeriesKeep/e02.mkv
+912248843945381466ce246138f47697  ./FlatPerm/perm.srt
+a58e2671442f2a436f56c99e85e43f62  ./FlatPerm/perm.mkv
+31a10b4c2fbbfb02808a4c19f90332a6  ./SeriesPerm/p01.mkv
+e39a2ca8883745856e3fc4d4215f087f  ./SeriesPerm/p02.mkv
