@@ -229,8 +229,10 @@ object TorrentEngine {
       }
       AlertType.TORRENT_FINISHED -> {
         val th = (alert as org.libtorrent4j.alerts.TorrentFinishedAlert).handle()
-        moveToFinal(th)
-        maybeAutoExport(th)
+        if (!exportFlatOnFinish(th)) {
+          moveToFinal(th)
+          maybeAutoExport(th)
+        }
       }
       AlertType.STORAGE_MOVED -> {
         val a = alert as org.libtorrent4j.alerts.StorageMovedAlert
@@ -722,6 +724,7 @@ object TorrentEngine {
   private val exporting = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
   private val exportFailed = java.util.concurrent.ConcurrentHashMap<String, String>()
   private val exportIo = Executors.newSingleThreadExecutor()
+  private const val FLAT_MAX_FILES = 20
 
   /** 앱 전용 폴더(Android/data, 내부 저장소)에 있는지 = 파일 앱에서 안 보이는지 */
   private fun isPrivatePath(path: String): Boolean =
@@ -746,7 +749,65 @@ object TorrentEngine {
   }
 
   /**
+   * 폴더를 없애도 되는 토렌트인지: 큰 파일이 하나뿐이고(영상 + 자막 등) 파일 수가 적을 때만.
+   * 시리즈·앨범(비슷한 크기 여러 개)이나 파일이 많은 묶음은 폴더를 유지한다.
+   */
+  private fun shouldFlatten(ti: TorrentInfo): Boolean {
+    val fs = ti.files()
+    val sizes = ArrayList<Long>()
+    var hasFolder = false
+    for (i in 0 until fs.numFiles()) {
+      if (fs.padFileAt(i)) continue
+      sizes.add(fs.fileSize(i))
+      if (fs.filePath(i).contains('/')) hasFolder = true
+    }
+    if (!hasFolder || sizes.size > FLAT_MAX_FILES) return false
+    sizes.sortDescending()
+    return sizes.size == 1 || sizes[1] * 10 < sizes[0] * 3 // 두 번째 파일이 30% 미만
+  }
+
+  /** 폴더 없이 저장할 위치 ("Download/…"). null = 폴더째 저장 */
+  private fun flatDir(ti: TorrentInfo, e: JSONObject): String? {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return null
+    if (!TorrentSettings.get().optBoolean("flatSave", true) || !shouldFlatten(ti)) return null
+    val default = Environment.DIRECTORY_DOWNLOADS + "/RaonTorrent"
+    val save = e.optString("save")
+    if (!canWritePublic() || save.isEmpty() || isPrivatePath(save)) return default
+    // MediaStore.Downloads는 Download 아래에만 쓸 수 있음 → 다른 폴더를 고른 경우는 폴더째 저장
+    val root =
+        Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).absolutePath
+    if (save != root && !save.startsWith("$root/")) return null
+    return Environment.DIRECTORY_DOWNLOADS + save.removePrefix(root)
+  }
+
+  /** 새로 완료된 항목을 폴더 없이 바로 내보낸다. 대상이 아니면 false */
+  private fun exportFlatOnFinish(th: TorrentHandle): Boolean {
+    val hash = th.infoHash().toHex()
+    val e = entry(hash) ?: return false
+    if (e.optString("loc", "final") != "incomplete") return false // 이미 저장된 항목은 그대로
+    if (!canWritePublic() && !TorrentSettings.get().optBoolean("autoExport", true)) return false
+    val ti = th.torrentFile() ?: return false
+    if (flatDir(ti, e) == null) return false
+    exportIo.execute {
+      if (entry(hash)?.optString("type") == "exported") return@execute
+      try {
+        exportToPublic(hash)
+      } catch (t: Throwable) {
+        Log.w(TAG, "flat export failed, keeping folder", t)
+        try {
+          if (canWritePublic()) exportFailed.remove(hash) // 아래에서 폴더째 정상 저장됨
+          if (th.isValid) moveToFinal(th)
+        } catch (t2: Throwable) {
+          Log.w(TAG, "fallback move failed", t2)
+        }
+      }
+    }
+    return true
+  }
+
+  /**
    * 완료된 토렌트 파일을 공용 Download/RaonTorrent 로 옮긴다.
+   * - 폴더 없이 저장하는 항목은 항상 MediaStore로 복사 (같은 이름이 있으면 "이름 (1)"로 저장됨)
    * - '모든 파일 접근' 권한이 있으면 libtorrent가 직접 이동 (시딩 계속)
    * - 없으면 MediaStore로 복사(Android 10+, 권한 불필요) 후 원본 삭제, 목록엔 '완료' 기록으로 남김
    * 반환: 사용자에게 보여줄 경로
@@ -757,6 +818,7 @@ object TorrentEngine {
     if (!st.isFinished) throw IllegalStateException("다운로드가 끝난 뒤에 옮길 수 있습니다")
     val ti = th.torrentFile() ?: throw IllegalStateException("아직 파일 정보가 없습니다")
     val e = entry(hash) ?: throw IllegalStateException("목록 정보가 없습니다")
+    if (e.optString("type") == "exported") throw IllegalStateException("이미 옮긴 항목입니다")
     if (!exporting.add(hash)) throw IllegalStateException("이미 옮기는 중입니다")
     try {
       exportFailed.remove(hash)
@@ -765,7 +827,8 @@ object TorrentEngine {
               Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
               "RaonTorrent")
 
-      if (canWritePublic()) {
+      val flat = flatDir(ti, e)
+      if (flat == null && canWritePublic()) {
         base.mkdirs()
         saveEntry(hash, e.put("save", base.absolutePath))
         th.moveStorage(base.absolutePath, MoveFlags.ALWAYS_REPLACE_FILES)
@@ -791,7 +854,10 @@ object TorrentEngine {
           if (!f.exists()) throw IllegalStateException("파일이 없습니다: $rel")
           val parent = File(rel).parent
           val relDir =
-              Environment.DIRECTORY_DOWNLOADS + "/RaonTorrent" + (if (parent != null) "/$parent" else "")
+              flat
+                  ?: (Environment.DIRECTORY_DOWNLOADS +
+                      "/RaonTorrent" +
+                      (if (parent != null) "/$parent" else ""))
           val mime =
               MimeTypeMap.getSingleton().getMimeTypeFromExtension(f.extension.lowercase())
                   ?: "application/octet-stream"
@@ -828,7 +894,7 @@ object TorrentEngine {
       }
 
       val topDir = if (fs.numFiles() > 1 || fs.filePath(0).contains('/')) "/" + ti.name() else ""
-      val shown = "Download/RaonTorrent$topDir"
+      val shown = flat ?: "Download/RaonTorrent$topDir"
       // 원본은 지우고, 목록에는 '완료' 기록으로 남긴다 (열기/삭제 가능)
       saveEntry(
           hash,

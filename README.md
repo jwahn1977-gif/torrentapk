@@ -8,6 +8,7 @@ React Native(0.88) + [libtorrent4j](https://github.com/aldenml/libtorrent4j)(lib
 - 진행률·속도·피어·남은 시간 표시(1초 갱신), 일시정지/재개/삭제(파일 포함 선택)
 - 포그라운드 서비스로 화면이 꺼져도 다운로드 유지(알림에 속도 표시)
 - 저장 위치: 기본은 앱 전용 폴더, '모든 파일 접근' 허용 시 `Download/RaonTorrent`
+- 폴더 없이 파일만 저장: 큰 파일이 하나뿐인 토렌트는 `Download/RaonTorrent`에 파일만 저장 (설정 → 저장에서 끌 수 있음)
 - 완료된(또는 진행 중인) 가장 큰 파일을 외부 플레이어로 열기
 - 앱 재시작 시 목록 복원(파일 재검사 후 이어받기)
 - DHT/LSD/트래커(UDP·HTTP) 지원, 라이트/다크 모드

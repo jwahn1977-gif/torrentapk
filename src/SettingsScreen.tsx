@@ -34,6 +34,8 @@ export interface AppSettings {
   sequential: boolean;
   downloadDir: string;
   autoExport: boolean;
+  /** 큰 파일이 하나뿐인 토렌트는 폴더 없이 파일만 저장 */
+  flatSave: boolean;
   /** 삭제 확인창에서 기본(맨 위)으로 보여줄 동작 */
   removeDefault: RemoveDefault;
 }
@@ -296,6 +298,20 @@ export default function SettingsScreen(props: Props) {
               }
             />
           )}
+          {props.sdk >= 29 && (
+            <Row
+              p={p}
+              label="폴더 없이 파일만 저장"
+              sub="영상 1개짜리 토렌트는 폴더를 만들지 않습니다. 시리즈처럼 큰 파일이 여러 개면 폴더를 유지합니다. Download 안에 저장할 때만 적용되고, 저장한 뒤 시딩은 멈춥니다"
+              right={
+                <Switch
+                  value={st.flatSave}
+                  onValueChange={v => onChange({flatSave: v})}
+                  trackColor={{true: p.accent}}
+                />
+              }
+            />
+          )}
           {!props.publicStorage && (
             <Row
               p={p}
@@ -323,7 +339,7 @@ export default function SettingsScreen(props: Props) {
         </Section>
 
         <Text style={s.footer}>
-          RaonTorrent 1.2.5 · libtorrent {props.libtorrent} · Android API {props.sdk}
+          RaonTorrent 1.2.6 · libtorrent {props.libtorrent} · Android API {props.sdk}
         </Text>
       </ScrollView>
 

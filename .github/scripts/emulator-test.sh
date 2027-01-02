@@ -27,6 +27,28 @@ adb exec-out screencap -p > "$OUT/screen-end.png"
 # 완료 후 이동 확인
 adb shell ls -la /storage/emulated/0/Android/data/com.raontorrent/files/Download/RaonTorrent/ > "$OUT/final-dir.txt" 2>&1 || true
 
+# 2) 폴더 없이 파일만 저장: 호스트가 시딩하는 작은 토렌트로 확인
+mkdir -p /tmp/flat/data /tmp/flat/out
+pip install -q libtorrent || pip install -q --break-system-packages libtorrent
+python3 "$GITHUB_WORKSPACE/.github/scripts/flat-seed.py" /tmp/flat/data /tmp/flat/out > "$OUT/seed.txt" 2>&1 &
+SEED=$!
+for i in $(seq 1 20); do [ -f /tmp/flat/out/ready ] && break; sleep 1; done
+add() { adb shell am start -W -a android.intent.action.VIEW -d "'$(cat /tmp/flat/out/$1.magnet)'" com.raontorrent; sleep "$2"; }
+add FlatMovie 40
+add FlatSameName 30
+add SeriesKeep 30
+adb exec-out screencap -p > "$OUT/screen-flat.png"
+# '모든 파일 접근' 허용 상태
+adb shell appops set --uid com.raontorrent MANAGE_EXTERNAL_STORAGE allow
+sleep 5
+add FlatPerm 40
+add SeriesPerm 30
+adb shell "cd /storage/emulated/0/Download && find . -type f -exec ls -l {} +" > "$OUT/flat-files.txt" 2>&1 || true
+cat "$OUT/flat-files.txt"
+(cd /tmp/flat/data && find . -type f -exec md5sum {} +) > "$OUT/flat-md5-host.txt"
+adb shell "cd /storage/emulated/0/Download && find . -type f -exec md5sum {} +" > "$OUT/flat-md5-device.txt" 2>&1 || true
+kill $SEED || true
+
 adb logcat -d -s RaonTorrentStats:I RaonTorrent:* ReactNativeJS:* AndroidRuntime:E > "$OUT/logcat.txt" || true
 adb logcat -d > "$OUT/logcat-full.txt" || true
 grep RaonTorrentStats "$OUT/logcat-full.txt" | tail -40
